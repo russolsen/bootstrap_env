@@ -38,6 +38,8 @@ $(ShStartUpPath):
 	touch $@
 
 startup_additions: $(ShStartUpPath)
-	cat $(StartUpAdditions) >> $(BinDir)/startup_additions.sh
-	sed -i.bak '/#START ADDITIONS/d' $(ShStartUpPath)
-	echo 'source $(BinDir)/startup_additions.sh    #START ADDITIONS' >> $(ShStartUpPath)
+	@echo Creating $(BinDir)/startup_additions.sh
+	@cat $(StartUpAdditions)  > $(BinDir)/startup_additions.sh
+	@echo Adding source of startup_additions.sh to $(ShStartUpPath)
+	@sed -i.bak '/#START ADDITIONS/d' $(ShStartUpPath)
+	@echo 'source $(BinDir)/startup_additions.sh    #START ADDITIONS' >> $(ShStartUpPath)
